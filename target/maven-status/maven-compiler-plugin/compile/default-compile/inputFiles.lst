@@ -1,0 +1,11 @@
+/Users/adelaidehallowell/Desktop/Recipe App/src/main/java/com/example/fridgeapp/FridgeAppApplication.java
+/Users/adelaidehallowell/Desktop/Recipe App/src/main/java/com/example/fridgeapp/service/UserDetailsServiceImpl.java
+/Users/adelaidehallowell/Desktop/Recipe App/src/main/java/com/example/fridgeapp/model/User.java
+/Users/adelaidehallowell/Desktop/Recipe App/src/main/java/com/example/fridgeapp/service/IngredientService.java
+/Users/adelaidehallowell/Desktop/Recipe App/src/main/java/com/example/fridgeapp/repository/IngredientRepository.java
+/Users/adelaidehallowell/Desktop/Recipe App/src/main/java/com/example/fridgeapp/service/UserService.java
+/Users/adelaidehallowell/Desktop/Recipe App/src/main/java/com/example/fridgeapp/repository/UserRepository.java
+/Users/adelaidehallowell/Desktop/Recipe App/src/main/java/com/example/fridgeapp/controller/HomeController.java
+/Users/adelaidehallowell/Desktop/Recipe App/src/main/java/com/example/fridgeapp/model/Ingredient.java
+/Users/adelaidehallowell/Desktop/Recipe App/src/main/java/com/example/fridgeapp/controller/RegistrationController.java
+/Users/adelaidehallowell/Desktop/Recipe App/src/main/java/com/example/fridgeapp/config/SecurityConfig.java

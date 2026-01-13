@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Ingredient</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h2>Edit Ingredient</h2>
+    <form th:action="@{/home/edit/{id}(id=${ingredient.id})}" method="post" th:object="${ingredient}">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" th:field="*{name}" required>
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger"></div>
+        </div>
+        <div class="mb-3">
+            <label for="quantity" class="form-label">Quantity</label>
+            <input type="number" class="form-control" id="quantity" th:field="*{quantity}" min="1" required>
+            <div th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}" class="text-danger"></div>
+        </div>
+        <div class="mb-3">
+            <label for="expirationDate" class="form-label">Expiration Date</label>
+            <input type="date" class="form-control" id="expirationDate" th:field="*{expirationDate}">
+        </div>
+        <div class="mb-3">
+            <label for="type" class="form-label">Type</label>
+            <select class="form-control" id="type" th:field="*{type}" required>
+                <option value="PERISHABLE">Perishable</option>
+                <option value="NON_PERISHABLE">Non-Perishable</option>
+            </select>
+            <div th:if="${#fields.hasErrors('type')}" th:errors="*{type}" class="text-danger"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Ingredient</button>
+        <a th:href="@{/home}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
