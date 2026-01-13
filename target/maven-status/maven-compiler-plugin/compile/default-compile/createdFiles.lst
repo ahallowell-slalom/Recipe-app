@@ -1,8 +1,11 @@
 com/example/fridgeapp/config/SecurityConfig.class
+com/example/fridgeapp/service/RecipeService.class
 com/example/fridgeapp/repository/UserRepository.class
+com/example/fridgeapp/repository/RecipeRepository.class
 com/example/fridgeapp/controller/HomeController.class
 com/example/fridgeapp/model/Ingredient$IngredientType.class
 com/example/fridgeapp/service/IngredientService.class
+com/example/fridgeapp/model/Recipe.class
 com/example/fridgeapp/service/UserDetailsServiceImpl.class
 com/example/fridgeapp/FridgeAppApplication.class
 com/example/fridgeapp/controller/RegistrationController.class

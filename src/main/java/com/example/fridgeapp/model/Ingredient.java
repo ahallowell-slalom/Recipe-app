@@ -18,6 +18,8 @@ public class Ingredient {
 
     private int quantity;
 
+    private String unitOfMeasure;
+
     private LocalDate expirationDate;
 
     @Enumerated(EnumType.STRING)
@@ -55,6 +57,14 @@ public class Ingredient {
 
     public void setQuantity(int quantity) {
         this.quantity = quantity;
+    }
+
+    public String getUnitOfMeasure() {
+        return unitOfMeasure;
+    }
+
+    public void setUnitOfMeasure(String unitOfMeasure) {
+        this.unitOfMeasure = unitOfMeasure;
     }
 
     public LocalDate getExpirationDate() {

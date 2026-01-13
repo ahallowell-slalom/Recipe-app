@@ -22,6 +22,17 @@
                 <input type="number" class="form-control" id="quantity" th:field="*{quantity}" min="1" required>
                 <div th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}" class="text-danger"></div>
             </div>
+            <div class="col-md-2">
+                <label for="unitOfMeasure" class="form-label">Unit</label>
+                <select class="form-control" id="unitOfMeasure" th:field="*{unitOfMeasure}" required>
+                    <option value="">Select Unit</option>
+                    <option value="lbs">lbs</option>
+                    <option value="pieces">pieces</option>
+                    <option value="ml">ml</option>
+                    <option value="cups">cups</option>
+                    <option value="oz">oz</option>
+                </select>
+            </div>
             <div class="col-md-3">
                 <label for="expirationDate" class="form-label">Expiration Date</label>
                 <input type="date" class="form-control" id="expirationDate" th:field="*{expirationDate}">
@@ -47,6 +58,7 @@
             <tr>
                 <th>Name</th>
                 <th>Quantity</th>
+                <th>Unit</th>
                 <th>Expiration Date</th>
                 <th>Type</th>
                 <th>Actions</th>
@@ -56,6 +68,7 @@
             <tr th:each="ing : ${ingredients}">
                 <td th:text="${ing.name}"></td>
                 <td th:text="${ing.quantity}"></td>
+                <td th:text="${ing.unitOfMeasure}"></td>
                 <td th:text="${ing.expirationDate != null ? #dates.format(ing.expirationDate, 'yyyy-MM-dd') : 'N/A'}"></td>
                 <td th:text="${ing.type}"></td>
                 <td>
@@ -67,6 +80,43 @@
             </tr>
         </tbody>
     </table>
+
+    <h3>Suggested Recipes</h3>
+    <form th:action="@{/home}" method="post" class="mb-3">
+        <input type="hidden" name="action" value="find-recipes">
+        <button type="submit" class="btn btn-primary">Find Recipes</button>
+    </form>
+    <div th:if="${suggestedRecipes != null and !suggestedRecipes.empty}">
+        <div th:each="recipe : ${suggestedRecipes}" class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title" th:text="${recipe.title}"></h5>
+                <p class="card-text"><strong>Ingredients:</strong> <span th:text="${#strings.listJoin(recipe.ingredients, ', ')}"></span></p>
+                <p class="card-text"><strong>Instructions:</strong> <span th:text="${recipe.instructions}"></span></p>
+                <a th:href="${recipe.link}" target="_blank" class="btn btn-link">View on AllRecipes</a>
+                <form th:action="@{/home/save-recipe}" method="post" style="display:inline;">
+                    <input type="hidden" name="recipeTitle" th:value="${recipe.title}">
+                    <button type="submit" class="btn btn-success btn-sm">Save Recipe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div th:if="${suggestedRecipes != null and suggestedRecipes.empty}">
+        <p>No recipes found that match your ingredients.</p>
+    </div>
+
+    <h3>Saved Recipes</h3>
+    <div th:if="${savedRecipes != null and !savedRecipes.empty}">
+        <div th:each="recipe : ${savedRecipes}" class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title" th:text="${recipe.title}"></h5>
+                <p class="card-text"><strong>Ingredients:</strong> <span th:text="${#strings.listJoin(recipe.ingredients, ', ')}"></span></p>
+                <p class="card-text"><strong>Instructions:</strong> <span th:text="${recipe.instructions}"></span></p>
+            </div>
+        </div>
+    </div>
+    <div th:if="${savedRecipes == null or savedRecipes.empty}">
+        <p>No saved recipes yet.</p>
+    </div>
 
     <a href="/logout" class="btn btn-danger">Logout</a>
 </div>

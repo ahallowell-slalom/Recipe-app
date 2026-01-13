@@ -19,6 +19,16 @@
             <div th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}" class="text-danger"></div>
         </div>
         <div class="mb-3">
+            <label for="unitOfMeasure" class="form-label">Unit</label>
+            <select class="form-control" id="unitOfMeasure" th:field="*{unitOfMeasure}" required>
+                <option value="lbs">lbs</option>
+                <option value="pieces">pieces</option>
+                <option value="ml">ml</option>
+                <option value="cups">cups</option>
+                <option value="oz">oz</option>
+            </select>
+        </div>
+        <div class="mb-3">
             <label for="expirationDate" class="form-label">Expiration Date</label>
             <input type="date" class="form-control" id="expirationDate" th:field="*{expirationDate}">
         </div>
